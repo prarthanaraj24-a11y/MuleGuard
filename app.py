@@ -211,12 +211,19 @@ st.sidebar.caption("Educational Demonstration Project")
 
 
 # LOAD DATA
+from pathlib import Path
+
 try:
-    df = pd.read_csv("Data/transactions.csv")
+    data_path = Path("Data/transactions.csv")
+
+    if not data_path.exists():
+        data_path = Path("transactions.csv")
+
+    df = pd.read_csv(data_path)
     results = detect_suspicious_accounts(df)
 
 except FileNotFoundError:
-    st.error("Dataset not found. Please run generate_data.py first.")
+    st.error("Dataset not found. Please check the uploaded CSV file.")
     st.stop()
 
 
